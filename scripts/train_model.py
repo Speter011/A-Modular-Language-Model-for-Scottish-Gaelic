@@ -4,31 +4,31 @@ from pathlib import Path
 # Paths
 
 #config_path = Path("../config.cfg")
-config_path = Path("../config_coarse.cfg")
 #output_dir = Path("../training/output")
+
+config_path = Path("../config_coarse.cfg")
 output_dir = Path("../training/output_coarse")
-#train_file = Path("../data/processed/train.spacy")
-#dev_file = Path("../data/processed/dev.spacy")
-#test_file = Path("../data/processed/test.spacy")
 
-
-## Coarse files:
-#train_file = Path("../data/processed_small_tagset/train.spacy")
-
-# train different test sizes:
-#train_file = Path("../data/processed_small_tagset/train_10.spacy")
-#train_file = Path("../data/processed_small_tagset/train_20.spacy")
-#train_file = Path("../data/processed_small_tagset/train_50.spacy")
-#train_file = Path("../data/processed_small_tagset/train_75.spacy")
 # Paths
+# Coarse files:
 data_dir = Path("../data/processed_small_tagset")
 output_base = Path("../training/output_coarse")
-
 dev_file = data_dir / "dev.spacy"
 test_file = data_dir / "test.spacy"
 
+
+## Fine files:
+# data_dir = Path("../data/processed")
+# output_base = Path("../training/output")
+# dev_file = data_dir / "dev.spacy"
+# test_file = data_dir / "test.spacy"
+
+
 # Train models using different training set sizes
-train_sizes = [10, 20, 50, 75]
+#train_sizes = [10, 20, 50, 75]
+#train_sizes = [5, 10, 15, 20, 35, 50, 75, 100]
+train_sizes = range(64, 101)
+
 
 for size in train_sizes:
     print(f"\n{'='*40}")
@@ -56,17 +56,17 @@ for size in train_sizes:
     print(f"Training finished. Model saved in {output_dir / 'model-best'}")
 
     # Load and evaluate model on the same test set
-    import spacy
-    from spacy.tokens import DocBin
-    nlp = spacy.load(output_dir / "model-best")
+    # import spacy
+    # from spacy.tokens import DocBin
+    # nlp = spacy.load(output_dir / "model-best")
 
-    docbin = DocBin().from_disk(test_file)
-    docs = list(docbin.get_docs(nlp.vocab))
+    # docbin = DocBin().from_disk(test_file)
+    # docs = list(docbin.get_docs(nlp.vocab))
 
-    print(f"Loaded {len(docs)} test docs")
+    # print(f"Loaded {len(docs)} test docs")
 
-    for doc in docs[:3]:
-        print([(t.text, t.tag_) for t in doc])
+    # for doc in docs[:3]:
+    #     print([(t.text, t.tag_) for t in doc])
 
 
 

@@ -11,14 +11,25 @@ from spacy.scorer import Scorer
 
 # Paths
 
-model_path = Path("../training/output_coarse/model-best")
-test_file = Path("../data/processed_small_tagset/test.spacy")
+# reduced tagset
+#model_path = Path("../training/output_coarse/model-best")
+#test_file = Path("../data/processed_small_tagset/test.spacy")
+
+# full tagset
+model_path = Path("../training/output/model-best_100/model-best")
+test_file = Path("../data/processed/test.spacy")
+
 
 results_dir = Path("../results")
 results_dir.mkdir(parents=True, exist_ok=True)
 
-predictions_file = results_dir / "coarse_full_predictions.csv"
-metrics_file = results_dir / "coarse_full_evaluation_metrics.json"
+# reduced tagset
+#predictions_file = results_dir / "coarse_full_predictions.csv"
+#metrics_file = results_dir / "coarse_full_evaluation_metrics.json"
+
+# full tagset
+predictions_file = results_dir / "fine_full_predictions.csv"
+metrics_file = results_dir / "fine_full_evaluation_metrics.json"
 
 
 # Load model and gold-standard test documents
@@ -26,6 +37,22 @@ nlp = spacy.load(model_path)
 
 doc_bin = DocBin().from_disk(test_file)
 gold_docs = list(doc_bin.get_docs(nlp.vocab))
+
+# Print how many tokens each doc has
+print(f"Documents loaded: {len(gold_docs)}")
+
+total_gold_tokens = 0
+
+for doc_id, doc in enumerate(gold_docs):
+    print(
+        f"Document {doc_id}: "
+        f"{len(doc)} tokens | "
+        f"{len(doc.text)} characters"
+    )
+    total_gold_tokens += len(doc)
+
+print(f"\nTotal gold tokens: {total_gold_tokens}")
+
 
 rows = []
 examples = []
@@ -35,6 +62,11 @@ total = 0
 gold_counts = Counter()
 pred_counts = Counter()
 pair_counts = Counter()
+
+# Print number of excluded tokens at the end
+aligned_tokens = 0
+unaligned_tokens = 0
+
 
 
 # Evaluate each document
@@ -57,6 +89,8 @@ for doc_id, gold_doc in enumerate(gold_docs):
         # Only compare tokens with exactly one matching
         # gold token. Record alignment problems separately.
         if len(aligned_gold_indices) != 1:
+
+            unaligned_tokens += 1 #added for testing
             rows.append({
                 "doc_id": doc_id,
                 "token_index": pred_token.i,
@@ -68,6 +102,8 @@ for doc_id, gold_doc in enumerate(gold_docs):
                 "sentence": gold_doc.text,
             })
             continue
+
+        aligned_tokens += 1 #added for testing
 
         gold_token = gold_doc[aligned_gold_indices[0]]
 
@@ -94,6 +130,11 @@ for doc_id, gold_doc in enumerate(gold_docs):
             "sentence": gold_doc.text,
         })
 
+# Token number statistics
+#print(f"Total gold tokens: {sum(len(doc) for doc in gold_docs)}")
+#print(f"Aligned predicted tokens: {aligned_tokens}")
+#print(f"Unaligned predicted tokens: {unaligned_tokens}")
+#print(f"Total predicted tokens: {aligned_tokens + unaligned_tokens}")
 
 
 # Save token-level predictions
@@ -162,6 +203,10 @@ metrics = {
     "model": str(model_path),
     "test_file": str(test_file),
     "n_documents": len(gold_docs),
+    "document_token_counts": {
+        str(i): len(doc)
+        for i, doc in enumerate(gold_docs)
+    },
     "n_aligned_tokens": total,
     "n_correct_tags": correct,
     "accuracy": accuracy,

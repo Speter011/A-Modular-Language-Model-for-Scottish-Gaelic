@@ -75,12 +75,12 @@
 
   ],
   "performance":{
-    "tag_acc":0.8675966521,
+    "tag_acc":0.898893331,
     "pos_acc":0.0,
     "tag_micro_p":0.0,
     "tag_micro_r":0.0,
     "tag_micro_f":0.0,
-    "tok2vec_loss":1032.4145733491,
-    "tagger_loss":43603.6232185364
+    "tok2vec_loss":17.3400937723,
+    "tagger_loss":145.2596293688
   }
 }

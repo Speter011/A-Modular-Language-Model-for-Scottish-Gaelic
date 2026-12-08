@@ -1,0 +1,919 @@
+{
+    "random_seed": 10,
+    "target_split_ratios": {
+        "train": 0.8,
+        "dev": 0.1,
+        "test": 0.1
+    },
+    "file_splitting_method": "Whole-file allocation, optimised for token proportions independently within each genre",
+    "training_subset_method": "Nested document subsets selected independently within each genre using token targets",
+    "file_assignments": {
+        "c06.txt": {
+            "genre": "conversation",
+            "split": "train",
+            "documents": 170,
+            "tokens": 1040
+        },
+        "c03.txt": {
+            "genre": "conversation",
+            "split": "train",
+            "documents": 271,
+            "tokens": 1331
+        },
+        "c08.txt": {
+            "genre": "conversation",
+            "split": "train",
+            "documents": 170,
+            "tokens": 1019
+        },
+        "c02.txt": {
+            "genre": "conversation",
+            "split": "train",
+            "documents": 156,
+            "tokens": 919
+        },
+        "c09.txt": {
+            "genre": "conversation",
+            "split": "train",
+            "documents": 122,
+            "tokens": 692
+        },
+        "c05.txt": {
+            "genre": "conversation",
+            "split": "train",
+            "documents": 167,
+            "tokens": 1020
+        },
+        "c04.txt": {
+            "genre": "conversation",
+            "split": "train",
+            "documents": 105,
+            "tokens": 558
+        },
+        "c10.txt": {
+            "genre": "conversation",
+            "split": "train",
+            "documents": 427,
+            "tokens": 2563
+        },
+        "f03.txt": {
+            "genre": "fiction",
+            "split": "train",
+            "documents": 159,
+            "tokens": 1153
+        },
+        "f08.txt": {
+            "genre": "fiction",
+            "split": "train",
+            "documents": 143,
+            "tokens": 1208
+        },
+        "f07.txt": {
+            "genre": "fiction",
+            "split": "train",
+            "documents": 136,
+            "tokens": 1162
+        },
+        "f04.txt": {
+            "genre": "fiction",
+            "split": "train",
+            "documents": 147,
+            "tokens": 1314
+        },
+        "f01.txt": {
+            "genre": "fiction",
+            "split": "train",
+            "documents": 323,
+            "tokens": 2411
+        },
+        "f02.txt": {
+            "genre": "fiction",
+            "split": "train",
+            "documents": 169,
+            "tokens": 1274
+        },
+        "fp09.txt": {
+            "genre": "formal",
+            "split": "train",
+            "documents": 118,
+            "tokens": 1049
+        },
+        "fp05.txt": {
+            "genre": "formal",
+            "split": "train",
+            "documents": 120,
+            "tokens": 1121
+        },
+        "fp03.txt": {
+            "genre": "formal",
+            "split": "train",
+            "documents": 127,
+            "tokens": 1184
+        },
+        "fp10.txt": {
+            "genre": "formal",
+            "split": "train",
+            "documents": 96,
+            "tokens": 1292
+        },
+        "fp01.txt": {
+            "genre": "formal",
+            "split": "train",
+            "documents": 151,
+            "tokens": 1882
+        },
+        "fp07.txt": {
+            "genre": "formal",
+            "split": "train",
+            "documents": 106,
+            "tokens": 1056
+        },
+        "fp04.txt": {
+            "genre": "formal",
+            "split": "train",
+            "documents": 115,
+            "tokens": 1190
+        },
+        "p08.txt": {
+            "genre": "interview",
+            "split": "train",
+            "documents": 125,
+            "tokens": 959
+        },
+        "p01.txt": {
+            "genre": "interview",
+            "split": "train",
+            "documents": 379,
+            "tokens": 2576
+        },
+        "p04.txt": {
+            "genre": "interview",
+            "split": "train",
+            "documents": 177,
+            "tokens": 1165
+        },
+        "p03.txt": {
+            "genre": "interview",
+            "split": "train",
+            "documents": 141,
+            "tokens": 1079
+        },
+        "p06.txt": {
+            "genre": "interview",
+            "split": "train",
+            "documents": 144,
+            "tokens": 1135
+        },
+        "p05.txt": {
+            "genre": "interview",
+            "split": "train",
+            "documents": 162,
+            "tokens": 1118
+        },
+        "n10.txt": {
+            "genre": "narrative",
+            "split": "train",
+            "documents": 151,
+            "tokens": 1019
+        },
+        "n01.txt": {
+            "genre": "narrative",
+            "split": "train",
+            "documents": 141,
+            "tokens": 1307
+        },
+        "n05.txt": {
+            "genre": "narrative",
+            "split": "train",
+            "documents": 170,
+            "tokens": 1285
+        },
+        "n04.txt": {
+            "genre": "narrative",
+            "split": "train",
+            "documents": 167,
+            "tokens": 1258
+        },
+        "n02.txt": {
+            "genre": "narrative",
+            "split": "train",
+            "documents": 139,
+            "tokens": 1175
+        },
+        "n07.txt": {
+            "genre": "narrative",
+            "split": "train",
+            "documents": 148,
+            "tokens": 1024
+        },
+        "n08.txt": {
+            "genre": "narrative",
+            "split": "train",
+            "documents": 158,
+            "tokens": 1052
+        },
+        "n06.txt": {
+            "genre": "narrative",
+            "split": "train",
+            "documents": 142,
+            "tokens": 848
+        },
+        "ns01.txt": {
+            "genre": "news",
+            "split": "train",
+            "documents": 190,
+            "tokens": 1990
+        },
+        "ns06.txt": {
+            "genre": "news",
+            "split": "train",
+            "documents": 64,
+            "tokens": 664
+        },
+        "ns08.txt": {
+            "genre": "news",
+            "split": "train",
+            "documents": 69,
+            "tokens": 689
+        },
+        "ns02.txt": {
+            "genre": "news",
+            "split": "train",
+            "documents": 50,
+            "tokens": 568
+        },
+        "ns07.txt": {
+            "genre": "news",
+            "split": "train",
+            "documents": 98,
+            "tokens": 1082
+        },
+        "ns05.txt": {
+            "genre": "news",
+            "split": "train",
+            "documents": 33,
+            "tokens": 434
+        },
+        "ns03.txt": {
+            "genre": "news",
+            "split": "train",
+            "documents": 106,
+            "tokens": 1095
+        },
+        "ns04.txt": {
+            "genre": "news",
+            "split": "train",
+            "documents": 189,
+            "tokens": 1961
+        },
+        "pw03.txt": {
+            "genre": "popular",
+            "split": "train",
+            "documents": 97,
+            "tokens": 865
+        },
+        "pw01.txt": {
+            "genre": "popular",
+            "split": "train",
+            "documents": 117,
+            "tokens": 1148
+        },
+        "pw04.txt": {
+            "genre": "popular",
+            "split": "train",
+            "documents": 102,
+            "tokens": 972
+        },
+        "pw09.txt": {
+            "genre": "popular",
+            "split": "train",
+            "documents": 87,
+            "tokens": 807
+        },
+        "pw11.txt": {
+            "genre": "popular",
+            "split": "train",
+            "documents": 88,
+            "tokens": 851
+        },
+        "pw06.txt": {
+            "genre": "popular",
+            "split": "train",
+            "documents": 75,
+            "tokens": 741
+        },
+        "pw02.txt": {
+            "genre": "popular",
+            "split": "train",
+            "documents": 72,
+            "tokens": 751
+        },
+        "pw08.txt": {
+            "genre": "popular",
+            "split": "train",
+            "documents": 131,
+            "tokens": 1148
+        },
+        "pw07.txt": {
+            "genre": "popular",
+            "split": "train",
+            "documents": 117,
+            "tokens": 1218
+        },
+        "s02.txt": {
+            "genre": "sports",
+            "split": "train",
+            "documents": 138,
+            "tokens": 972
+        },
+        "s04.txt": {
+            "genre": "sports",
+            "split": "train",
+            "documents": 139,
+            "tokens": 951
+        },
+        "s06.txt": {
+            "genre": "sports",
+            "split": "train",
+            "documents": 148,
+            "tokens": 1125
+        },
+        "s09.txt": {
+            "genre": "sports",
+            "split": "train",
+            "documents": 154,
+            "tokens": 992
+        },
+        "s05.txt": {
+            "genre": "sports",
+            "split": "train",
+            "documents": 157,
+            "tokens": 1035
+        },
+        "s03.txt": {
+            "genre": "sports",
+            "split": "train",
+            "documents": 141,
+            "tokens": 969
+        },
+        "s08.txt": {
+            "genre": "sports",
+            "split": "train",
+            "documents": 160,
+            "tokens": 1095
+        },
+        "s10.txt": {
+            "genre": "sports",
+            "split": "train",
+            "documents": 153,
+            "tokens": 995
+        },
+        "c07.txt": {
+            "genre": "conversation",
+            "split": "dev",
+            "documents": 239,
+            "tokens": 1170
+        },
+        "f06.txt": {
+            "genre": "fiction",
+            "split": "dev",
+            "documents": 137,
+            "tokens": 1117
+        },
+        "fp08.txt": {
+            "genre": "formal",
+            "split": "dev",
+            "documents": 95,
+            "tokens": 1060
+        },
+        "p02.txt": {
+            "genre": "interview",
+            "split": "dev",
+            "documents": 137,
+            "tokens": 1015
+        },
+        "n09.txt": {
+            "genre": "narrative",
+            "split": "dev",
+            "documents": 147,
+            "tokens": 1072
+        },
+        "ns09.txt": {
+            "genre": "news",
+            "split": "dev",
+            "documents": 94,
+            "tokens": 1051
+        },
+        "pw10.txt": {
+            "genre": "popular",
+            "split": "dev",
+            "documents": 141,
+            "tokens": 1140
+        },
+        "s07.txt": {
+            "genre": "sports",
+            "split": "dev",
+            "documents": 153,
+            "tokens": 1025
+        },
+        "c01.txt": {
+            "genre": "conversation",
+            "split": "test",
+            "documents": 205,
+            "tokens": 1109
+        },
+        "f05.txt": {
+            "genre": "fiction",
+            "split": "test",
+            "documents": 119,
+            "tokens": 1139
+        },
+        "fp02.txt": {
+            "genre": "formal",
+            "split": "test",
+            "documents": 94,
+            "tokens": 1116
+        },
+        "p07.txt": {
+            "genre": "interview",
+            "split": "test",
+            "documents": 138,
+            "tokens": 1020
+        },
+        "n03.txt": {
+            "genre": "narrative",
+            "split": "test",
+            "documents": 148,
+            "tokens": 1124
+        },
+        "ns10.txt": {
+            "genre": "news",
+            "split": "test",
+            "documents": 98,
+            "tokens": 1055
+        },
+        "pw05.txt": {
+            "genre": "popular",
+            "split": "test",
+            "documents": 85,
+            "tokens": 980
+        },
+        "s01.txt": {
+            "genre": "sports",
+            "split": "test",
+            "documents": 152,
+            "tokens": 998
+        }
+    },
+    "split_statistics": {
+        "train": {
+            "files": 60,
+            "documents": 8717,
+            "tokens": 68556
+        },
+        "dev": {
+            "files": 8,
+            "documents": 1143,
+            "tokens": 8650
+        },
+        "test": {
+            "files": 8,
+            "documents": 1039,
+            "tokens": 8541
+        }
+    },
+    "genre_statistics": {
+        "train": {
+            "conversation": {
+                "files": 8,
+                "documents": 1588,
+                "tokens": 9142
+            },
+            "fiction": {
+                "files": 6,
+                "documents": 1077,
+                "tokens": 8522
+            },
+            "formal": {
+                "files": 7,
+                "documents": 833,
+                "tokens": 8774
+            },
+            "interview": {
+                "files": 6,
+                "documents": 1128,
+                "tokens": 8032
+            },
+            "narrative": {
+                "files": 8,
+                "documents": 1216,
+                "tokens": 8968
+            },
+            "news": {
+                "files": 8,
+                "documents": 799,
+                "tokens": 8483
+            },
+            "popular": {
+                "files": 9,
+                "documents": 886,
+                "tokens": 8501
+            },
+            "sports": {
+                "files": 8,
+                "documents": 1190,
+                "tokens": 8134
+            }
+        },
+        "dev": {
+            "conversation": {
+                "files": 1,
+                "documents": 239,
+                "tokens": 1170
+            },
+            "fiction": {
+                "files": 1,
+                "documents": 137,
+                "tokens": 1117
+            },
+            "formal": {
+                "files": 1,
+                "documents": 95,
+                "tokens": 1060
+            },
+            "interview": {
+                "files": 1,
+                "documents": 137,
+                "tokens": 1015
+            },
+            "narrative": {
+                "files": 1,
+                "documents": 147,
+                "tokens": 1072
+            },
+            "news": {
+                "files": 1,
+                "documents": 94,
+                "tokens": 1051
+            },
+            "popular": {
+                "files": 1,
+                "documents": 141,
+                "tokens": 1140
+            },
+            "sports": {
+                "files": 1,
+                "documents": 153,
+                "tokens": 1025
+            }
+        },
+        "test": {
+            "conversation": {
+                "files": 1,
+                "documents": 205,
+                "tokens": 1109
+            },
+            "fiction": {
+                "files": 1,
+                "documents": 119,
+                "tokens": 1139
+            },
+            "formal": {
+                "files": 1,
+                "documents": 94,
+                "tokens": 1116
+            },
+            "interview": {
+                "files": 1,
+                "documents": 138,
+                "tokens": 1020
+            },
+            "narrative": {
+                "files": 1,
+                "documents": 148,
+                "tokens": 1124
+            },
+            "news": {
+                "files": 1,
+                "documents": 98,
+                "tokens": 1055
+            },
+            "popular": {
+                "files": 1,
+                "documents": 85,
+                "tokens": 980
+            },
+            "sports": {
+                "files": 1,
+                "documents": 152,
+                "tokens": 998
+            }
+        }
+    },
+    "training_sizes": {
+        "5%": {
+            "total_documents": 440,
+            "total_tokens": 3454,
+            "genres": {
+                "conversation": {
+                    "documents": 73,
+                    "tokens": 461
+                },
+                "fiction": {
+                    "documents": 49,
+                    "tokens": 427
+                },
+                "formal": {
+                    "documents": 39,
+                    "tokens": 442
+                },
+                "interview": {
+                    "documents": 59,
+                    "tokens": 404
+                },
+                "narrative": {
+                    "documents": 73,
+                    "tokens": 450
+                },
+                "news": {
+                    "documents": 39,
+                    "tokens": 429
+                },
+                "popular": {
+                    "documents": 46,
+                    "tokens": 434
+                },
+                "sports": {
+                    "documents": 62,
+                    "tokens": 407
+                }
+            }
+        },
+        "10%": {
+            "total_documents": 875,
+            "total_tokens": 6922,
+            "genres": {
+                "conversation": {
+                    "documents": 154,
+                    "tokens": 923
+                },
+                "fiction": {
+                    "documents": 101,
+                    "tokens": 856
+                },
+                "formal": {
+                    "documents": 81,
+                    "tokens": 886
+                },
+                "interview": {
+                    "documents": 123,
+                    "tokens": 811
+                },
+                "narrative": {
+                    "documents": 131,
+                    "tokens": 897
+                },
+                "news": {
+                    "documents": 79,
+                    "tokens": 863
+                },
+                "popular": {
+                    "documents": 92,
+                    "tokens": 871
+                },
+                "sports": {
+                    "documents": 114,
+                    "tokens": 815
+                }
+            }
+        },
+        "15%": {
+            "total_documents": 1292,
+            "total_tokens": 10310,
+            "genres": {
+                "conversation": {
+                    "documents": 232,
+                    "tokens": 1372
+                },
+                "fiction": {
+                    "documents": 157,
+                    "tokens": 1281
+                },
+                "formal": {
+                    "documents": 117,
+                    "tokens": 1328
+                },
+                "interview": {
+                    "documents": 178,
+                    "tokens": 1206
+                },
+                "narrative": {
+                    "documents": 186,
+                    "tokens": 1346
+                },
+                "news": {
+                    "documents": 114,
+                    "tokens": 1274
+                },
+                "popular": {
+                    "documents": 135,
+                    "tokens": 1281
+                },
+                "sports": {
+                    "documents": 173,
+                    "tokens": 1222
+                }
+            }
+        },
+        "20%": {
+            "total_documents": 1754,
+            "total_tokens": 13727,
+            "genres": {
+                "conversation": {
+                    "documents": 316,
+                    "tokens": 1833
+                },
+                "fiction": {
+                    "documents": 212,
+                    "tokens": 1705
+                },
+                "formal": {
+                    "documents": 160,
+                    "tokens": 1756
+                },
+                "interview": {
+                    "documents": 232,
+                    "tokens": 1608
+                },
+                "narrative": {
+                    "documents": 257,
+                    "tokens": 1795
+                },
+                "news": {
+                    "documents": 159,
+                    "tokens": 1698
+                },
+                "popular": {
+                    "documents": 179,
+                    "tokens": 1704
+                },
+                "sports": {
+                    "documents": 239,
+                    "tokens": 1628
+                }
+            }
+        },
+        "35%": {
+            "total_documents": 3057,
+            "total_tokens": 24060,
+            "genres": {
+                "conversation": {
+                    "documents": 562,
+                    "tokens": 3206
+                },
+                "fiction": {
+                    "documents": 380,
+                    "tokens": 2990
+                },
+                "formal": {
+                    "documents": 287,
+                    "tokens": 3073
+                },
+                "interview": {
+                    "documents": 392,
+                    "tokens": 2814
+                },
+                "narrative": {
+                    "documents": 448,
+                    "tokens": 3165
+                },
+                "news": {
+                    "documents": 275,
+                    "tokens": 2977
+                },
+                "popular": {
+                    "documents": 299,
+                    "tokens": 2982
+                },
+                "sports": {
+                    "documents": 414,
+                    "tokens": 2853
+                }
+            }
+        },
+        "50%": {
+            "total_documents": 4356,
+            "total_tokens": 34308,
+            "genres": {
+                "conversation": {
+                    "documents": 783,
+                    "tokens": 4582
+                },
+                "fiction": {
+                    "documents": 537,
+                    "tokens": 4262
+                },
+                "formal": {
+                    "documents": 416,
+                    "tokens": 4387
+                },
+                "interview": {
+                    "documents": 565,
+                    "tokens": 4017
+                },
+                "narrative": {
+                    "documents": 627,
+                    "tokens": 4487
+                },
+                "news": {
+                    "documents": 399,
+                    "tokens": 4249
+                },
+                "popular": {
+                    "documents": 446,
+                    "tokens": 4254
+                },
+                "sports": {
+                    "documents": 583,
+                    "tokens": 4070
+                }
+            }
+        },
+        "75%": {
+            "total_documents": 6530,
+            "total_tokens": 51449,
+            "genres": {
+                "conversation": {
+                    "documents": 1194,
+                    "tokens": 6860
+                },
+                "fiction": {
+                    "documents": 812,
+                    "tokens": 6397
+                },
+                "formal": {
+                    "documents": 629,
+                    "tokens": 6582
+                },
+                "interview": {
+                    "documents": 840,
+                    "tokens": 6028
+                },
+                "narrative": {
+                    "documents": 931,
+                    "tokens": 6726
+                },
+                "news": {
+                    "documents": 586,
+                    "tokens": 6370
+                },
+                "popular": {
+                    "documents": 656,
+                    "tokens": 6378
+                },
+                "sports": {
+                    "documents": 882,
+                    "tokens": 6108
+                }
+            }
+        },
+        "100%": {
+            "total_documents": 8717,
+            "total_tokens": 68556,
+            "genres": {
+                "conversation": {
+                    "documents": 1588,
+                    "tokens": 9142
+                },
+                "fiction": {
+                    "documents": 1077,
+                    "tokens": 8522
+                },
+                "formal": {
+                    "documents": 833,
+                    "tokens": 8774
+                },
+                "interview": {
+                    "documents": 1128,
+                    "tokens": 8032
+                },
+                "narrative": {
+                    "documents": 1216,
+                    "tokens": 8968
+                },
+                "news": {
+                    "documents": 799,
+                    "tokens": 8483
+                },
+                "popular": {
+                    "documents": 886,
+                    "tokens": 8501
+                },
+                "sports": {
+                    "documents": 1190,
+                    "tokens": 8134
+                }
+            }
+        }
+    }
+}
